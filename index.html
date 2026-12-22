@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#E9E5EF">
+<meta name="description" content="베일 Veil의 3D 버츄얼 포트폴리오와 의뢰 안내">
+<title>베일 Veil | 3D 버츄얼</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+:root{--base:#E9E5EF;--sky:#dceefb;--pink:#f6dce9;--ink:#343044;--sub:#645e75;--accent:#7764a1;--deep:#584779;--white:#fdfbff;--line:#dcd4e7;--panel:#f3eff8;--shadow:0 16px 48px #65517a12;--mint-deep:#584779;--mint-sky:#d6cce8;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 8% 12%,#e0effb 0,transparent 35%),radial-gradient(ellipse at 95% 24%,#f6dce9 0,transparent 38%),#e9e5ef;font:400 16px/1.85 'Noto Sans KR','Malgun Gothic',sans-serif;word-break:keep-all}button,input,textarea{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #a89ac5;outline-offset:3px}img{display:block;max-width:100%}h1,h2,p{margin:0}.page{max-width:1100px;margin:0 auto;padding:20px 28px 48px}.site-nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 4px 24px}.brand{font-size:20px;letter-spacing:.1em;font-weight:700;color:#504463;white-space:nowrap}.brand span{font:italic 26px 'DM Serif Display',Georgia,serif;letter-spacing:-.02em;color:#76639c}.nav-links{display:flex;gap:24px;flex-wrap:wrap;align-items:center;color:#62586e;font-size:14px;font-weight:600}.nav-links a:hover{color:var(--deep);text-decoration:underline}.nav-contact,.primary-link{display:inline-flex;align-items:center;justify-content:center;background:#756193;color:white;padding:10px 22px;border-radius:999px;font-size:14px;font-weight:700}.nav-contact:hover,.primary-link:hover{background:#594877;text-decoration:none!important}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:34px;background:linear-gradient(135deg,#fdfbff 0%,#f1edf7 55%,#f7e5f0 100%);border:1px solid #fff;border-radius:34px;overflow:hidden;min-height:440px;box-shadow:var(--shadow);padding:44px;margin-bottom:32px;isolation:isolate}.hero-inner{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:15px;min-width:0}.hero-badge{color:var(--accent);font-size:14px;letter-spacing:.12em;font-weight:700}.hero h1{font-size:clamp(44px,6.6vw,78px);font-weight:700;line-height:1.1;letter-spacing:-.065em}.hero-line{font-size:17px;font-weight:600;color:var(--deep);line-height:1.65}.hero-intro{font-size:15px;line-height:1.9;color:var(--sub);max-width:560px}.hero-tags,.avatar-names{display:flex;flex-wrap:wrap;gap:8px}.hero-tag{padding:5px 12px;border:1px solid #dcd2e9;border-radius:999px;background:#f4eff9;color:#655479;font-size:14px;font-weight:600}.hero-tags .hero-tag:nth-child(3n+2){background:#e4f0fa;border-color:#cedfeb}.hero-tags .hero-tag:nth-child(3n){background:#fae6ef;border-color:#edd2e0}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:5px}.secondary-link{border:1px solid #bfb0d2;background:#fff9;color:var(--deep);border-radius:999px;padding:10px 22px;font-size:14px;font-weight:700}.secondary-link:hover{background:#fff}.hero-art{position:relative;min-height:380px;border-radius:110px 110px 22px 22px;overflow:hidden;background:radial-gradient(circle at 20% 20%,#f7e1ec,transparent 45%),linear-gradient(150deg,#dceefb,#ded5ec 45%,#f6dce9);border:8px solid #ffffffa0;box-shadow:0 20px 50px #755c9a25;display:flex;align-items:center;justify-content:center}.hero-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%;z-index:1}.art-fallback{font:italic 48px/1.08 'DM Serif Display',Georgia,serif;color:#78658f;text-align:center;letter-spacing:-.05em}.art-fallback small{display:block;font:600 13px/2 'Noto Sans KR',sans-serif;letter-spacing:.16em;margin-top:14px}.hero-profile{position:absolute;bottom:18px;left:18px;width:70px;height:70px;border-radius:50%;background:#fdfbff;border:3px solid white;z-index:2;display:grid;place-content:center;overflow:hidden;color:#756193;font-size:11px;font-weight:700;box-shadow:0 6px 20px #5c477b30}.hero-profile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero-profile:has(img){font-size:0}.art-glass{position:absolute;z-index:2;bottom:18px;right:18px;background:#fdfbffe6;backdrop-filter:blur(15px);border:1px solid white;border-radius:30px;padding:8px 15px;font-size:13px;font-weight:600;color:#56446e}
+.section{background:#fdfbffed;border:1px solid #ffffff;box-shadow:var(--shadow);padding:35px 38px;border-radius:27px;margin-bottom:24px;scroll-margin-top:16px}.section-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:24px;gap:12px}.section-title{font-size:clamp(24px,3.8vw,33px);font-weight:700;letter-spacing:-.055em;color:#423650;line-height:1.4}.section-head .section-kicker{color:#8a749f;font:italic 22px 'DM Serif Display',Georgia,serif;text-align:right}.portfolio-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.tab-btn,.select-btn{font-size:15px;font-weight:600;color:var(--sub);background:#f3eff7;border:1px solid #e1d9ed;padding:10px 16px;border-radius:11px;transition:.18s background,.18s color}.tab-btn:hover,.select-btn:hover{background:#e9e1f2}.tab-btn.active,.select-btn.active{background:#77649b;color:white;border-color:#77649b}.portfolio-panel{display:none}.portfolio-panel.active{display:block}.pkg-box{border:1px solid #ddd1e9;border-radius:19px;padding:28px;background:linear-gradient(115deg,#eee7f6,#f3e5ef 70%,#e8f1f9)}.pkg-title{color:var(--deep);font-weight:700;font-size:26px;line-height:1.4;margin-bottom:16px}.pkg-desc{display:flex;flex-wrap:wrap;gap:8px}.pkg-desc em{font-size:15px;font-style:normal;color:#514661;padding:6px 12px;border-radius:8px;background:#fff9;border:1px solid #fff}.form-note-box{padding:18px 20px;border-radius:15px;margin-bottom:20px;background:#f1edf7;color:#5d4b79;line-height:1.8;border:1px solid #e2d9eb}.sub-title{color:var(--deep);font-size:18px;font-weight:700;margin:14px 0}.sub-caption{font-size:15px;color:var(--sub);margin:0 0 12px}.big-list{display:grid;gap:16px}.big-img{overflow:hidden;border-radius:18px;background:var(--panel)}.big-img img{width:100%;height:auto}.slider{position:relative}.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;align-items:center;border-radius:18px;background:#f1edf6}.slides::-webkit-scrollbar{display:none}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;background:#f1edf6}.slide img{width:100%;height:auto;max-height:740px;object-fit:contain;margin:auto}.slide-cap{padding:17px 20px;background:#fff;text-align:center;line-height:1.8}.slide-cap b{display:block;color:var(--deep);font-size:18px}.slide-cap span{display:block;color:var(--sub)}.slide.has-side-content{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center}.slide.has-side-content img{min-width:0}.slide-side-content{align-self:stretch;display:flex;align-items:center;min-width:0;padding:28px 54px 28px 26px;background:#fdfbff;color:var(--ink);overflow-wrap:anywhere;line-height:1.85}.slide-side-content strong{font-size:20px;color:var(--deep)}.slider.single .slide-side-content{padding-right:26px}.sl-btn{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:1px solid #e1d8ed;background:#fff;box-shadow:0 3px 14px #5b48751c;color:#69568b;border-radius:50%;font:28px/1 Georgia,serif;display:grid;place-content:center;z-index:2}.sl-btn.prev{left:10px}.sl-btn.next{right:10px}.sl-btn:hover{background:#dcd2ef}.sl-btn[disabled]{opacity:.36;cursor:default}.sl-dots{display:flex;justify-content:center;gap:8px;margin-top:15px}.sl-dots button{width:9px;height:9px;border:0;padding:0;background:#d7cee3;border-radius:99px}.sl-dots button.on{background:#8471ac;width:24px}.slider.single .sl-btn,.slider.single .sl-dots{display:none}.avatar-names{margin-top:20px;justify-content:center}.notice-footer{background:#e8f0f9;border:1px solid #d6e3f0;color:#4d627a;padding:14px 16px;text-align:center;border-radius:12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.form-field{min-width:0}.form-field:first-child,.form-field:has(textarea){grid-column:1/-1}.form-field label{display:block;font-weight:700;color:var(--deep);margin-bottom:8px}.req{color:#bc628f}.select-btns{display:flex;gap:9px}.select-btns .select-btn{flex:1}.rf-text-input{width:100%;border-radius:12px;border:1px solid #dcd3e8;background:#fff;color:var(--ink);padding:12px 15px;font-size:16px}.rf-text-input::placeholder{color:#9a90a8}.rf-textarea{resize:vertical;min-height:90px}.form-button-row{margin-top:16px}.btn-wrap{position:relative}.form-submit{width:100%;padding:14px 20px;border-radius:12px;background:#c7c1cf;color:#fff;border:0;font-weight:700;cursor:not-allowed}.form-submit.enabled{background:#77649b;cursor:pointer}.form-toast{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#4e405f;color:#fff;padding:10px 14px;border-radius:9px;opacity:0;pointer-events:none;font-size:14px;z-index:4;white-space:nowrap}.form-toast.show{opacity:1}#form-preview{white-space:pre-wrap;min-height:100px;border-radius:12px;background:#f3eff8;color:#5f536f;padding:18px;margin-top:22px;font-size:15px}.notice-alert{background:#f9e9f1;color:#81526e;border:1px solid #eed6e4;padding:16px 18px;border-radius:13px;margin-bottom:16px;font-size:15px}.notice-list{display:flex;flex-direction:column;gap:10px}.notice-card{border:1px solid #e4dceb;border-radius:12px;overflow:hidden;background:#fff}.notice-card-head{padding:15px 48px 15px 18px;position:relative;color:#544465;font-weight:700;cursor:pointer;list-style:none}.notice-card-head::-webkit-details-marker{display:none}.notice-card-head::after{content:'+';position:absolute;right:18px;font-size:22px;top:50%;transform:translateY(-50%);color:#82709e}.notice-card[open] .notice-card-head{background:#f3eff8}.notice-card[open] .notice-card-head::after{content:'−'}.notice-card-body{padding:15px 18px;line-height:1.85;color:var(--sub)}.notice-line+.notice-line{margin-top:10px}.notice-line strong{color:var(--deep)}.foot{text-align:center;font-size:13px;color:#756c82;padding:10px}
+@media(max-width:800px){.page{padding:16px 18px 32px}.site-nav{gap:12px;flex-wrap:wrap}.nav-links{gap:14px}.hero{gap:22px;padding:28px;min-height:0}.hero-art{min-height:340px}.section{padding:25px}.hero h1{font-size:clamp(38px,7vw,62px)}}
+@media(max-width:600px){.page{padding:12px 12px 30px}.site-nav{padding:7px 4px 15px}.nav-links{font-size:13px;gap:12px}.nav-contact{padding:7px 13px}.hero{display:flex;flex-direction:column;padding:23px;gap:22px;border-radius:23px}.hero-inner{gap:12px}.hero-art{min-height:300px;border-radius:70px 70px 19px 19px}.hero h1{font-size:45px}.hero-intro{font-size:15px}.section{padding:20px 15px;border-radius:22px}.section-head{padding-bottom:13px;margin-bottom:18px}.section-head .section-kicker{font-size:17px}.tab-btn{font-size:14px;padding:8px 12px}.pkg-box{padding:20px 16px}.pkg-title{font-size:23px}.slide.has-side-content{grid-template-columns:minmax(0,1fr)}.slide-side-content,.slider.single .slide-side-content{padding:18px;font-size:15px}.form-grid{grid-template-columns:1fr}.sl-btn{width:35px;height:35px}.hero-tags{gap:5px}.hero-tag{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html,.slides{scroll-behavior:auto}}
+
+
+/* Compact work cards and owned-avatar catalogue */
+.work-gallery{position:relative;--work-width:clamp(210px,29%,290px)}
+.work-track{display:flex;align-items:stretch;gap:15px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#c9bddb #eee9f3;padding:3px 3px 15px;border-radius:14px;overscroll-behavior-x:contain}
+.work-card{flex:0 0 var(--work-width);min-width:0;scroll-snap-align:start;border:1px solid #ded6ea;border-radius:16px;background:#fff;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 12px #6b567f0a}
+.work-photo{display:block;position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;border:0;background:linear-gradient(140deg,#e4eef8,#ede5f4,#f5e0ed);padding:0;cursor:zoom-in}.work-photo img{width:100%;height:100%;object-fit:cover;transition:transform .22s ease}.work-photo:hover img{transform:scale(1.035)}.work-photo:focus-visible{outline-offset:-4px}
+.work-description{padding:14px 16px;white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:14px;line-height:1.65;color:var(--deep);font-weight:500}
+.work-description strong{font-weight:700}.work-controls{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}.work-controls button{width:38px;height:38px;border:1px solid #dcd2e7;background:#fff;border-radius:50%;font:26px/1 Georgia,serif;color:#6c578b;display:grid;place-items:center}.work-controls button:hover{background:#eae3f5}.work-controls button:disabled{opacity:.38;cursor:default}.work-controls[hidden]{display:none}.work-filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}.work-filters[hidden]{display:none}.work-filters button{border:1px solid #ded4e7;background:#f9f6fc;color:var(--deep);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}.work-filters button[aria-pressed="true"]{background:#77649b;color:white;border-color:#77649b}
+.avatar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:13px;align-items:stretch}.avatar-card{min-width:0;border:1px solid #decfe7;border-radius:16px;overflow:hidden;background:white;display:flex;flex-direction:column;box-shadow:0 3px 12px #6b567f08;text-align:center}.avatar-img{aspect-ratio:1/1;display:grid;place-items:center;background:linear-gradient(135deg,#e4eef9,#e9e5ef,#f4dce9);position:relative;overflow:hidden;color:#7b6a90;font-size:17px;font-weight:700}.avatar-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.avatar-card strong{font-size:15px;padding:8px 5px 1px;color:#423650;line-height:1.5;overflow-wrap:anywhere}.avatar-booth{font-size:14px;display:block;color:#756193;padding:3px 4px 10px;font-weight:600}.avatar-card a.avatar-booth:hover{color:#533d79;text-decoration:underline}.avatar-booth.unlinked{color:#9d94a6;font-size:13px}.avatar-intro{margin:-2px 0 20px;color:var(--sub);font-size:15px}
+.work-lightbox{max-width:min(94vw,850px);max-height:94dvh;border:1px solid #cabfdc;border-radius:18px;background:#faf7ff;padding:16px;color:var(--ink);box-shadow:0 20px 80px #0004}.work-lightbox::backdrop{background:#2d233eaa}.work-lightbox img{max-height:77dvh;max-width:100%;object-fit:contain;margin:auto}.lightbox-close{display:block;margin:0 0 10px auto;background:#eee8f7;border:0;color:var(--deep);border-radius:9px;padding:7px 13px;font-size:14px;font-weight:600}
+@media(max-width:850px){.avatar-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}.work-gallery{--work-width:clamp(180px,40%,265px)}}
+@media(max-width:600px){.avatar-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.avatar-card strong{font-size:14px}.avatar-booth{font-size:13px}.work-gallery{--work-width:clamp(145px,47%,230px)}.work-track{gap:10px;padding-bottom:12px}.work-description{padding:10px 11px;font-size:14px}}
+
+
+/* Veil identity and compact profile */
+.hero{grid-template-columns:210px minmax(0,1fr);align-items:center;gap:34px;min-height:0;padding:25px 38px;margin-bottom:24px;background:linear-gradient(120deg,#fdfbff,#f4eff8 70%,#f5e5ee)}
+.hero-art{width:100%;min-height:0;aspect-ratio: .86;border-radius:72px 72px 24px 24px;border-width:5px;box-shadow:7px 8px 0 #d6cbe9}
+.hero-inner{gap:12px}.hero h1{font-size:clamp(36px,5.4vw,58px);letter-spacing:-.06em}.veil-name{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:.9em;color:#8875ad;letter-spacing:-.03em;margin-left:7px}.hero-intro{font-size:16px;line-height:1.85}.art-fallback{font-size:38px}.hero-actions{margin-top:3px}
+.event-section,.services-section{padding:27px 32px}.event-card{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.6fr);gap:24px;padding:24px;border-radius:22px;background:linear-gradient(115deg,#e9e5ef,#e5effa 55%,#f7dfec);border:1px solid #fff}.event-info{display:flex;flex-direction:column;align-items:flex-start;gap:9px;justify-content:center}.event-status{color:#796494;background:#fff9;border:1px solid #fff;border-radius:99px;font-size:14px;padding:4px 12px;font-weight:700}.event-name{font-size:26px;color:#4c3b68;letter-spacing:-.04em}.event-price{font-size:26px;color:#6f568f;font-weight:700;line-height:1.3}.event-details{border-left:1px solid #fff;padding-left:22px}.event-details h3{margin:0 0 12px;color:#594771;font-size:17px}.event-features{display:flex;flex-wrap:wrap;gap:7px}.event-features span{padding:6px 12px;border-radius:999px;background:#ffffffc9;color:#59496e;font-size:14px;font-weight:500}
+.services-section .section-head{justify-content:center}.services-section .section-title:before,.services-section .section-title:after{content:'✦';color:#bdaed9;font-size:16px;margin:0 12px;vertical-align:middle}
+.service-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.service-card{padding:0;background:#fff;border:1px solid #e2d8ec;border-radius:22px;overflow:hidden;color:var(--deep);text-align:center;font-weight:700;box-shadow:0 4px 10px #6b567f09;transition:transform .18s,box-shadow .18s}.service-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px #6b567f18}.service-image{aspect-ratio:1/1;display:grid;place-items:center;background:linear-gradient(140deg,#e3eefa,#f1dfed);color:#8a759d;overflow:hidden}.service-image img{width:100%;height:100%;object-fit:cover}.service-name{display:block;padding:12px 6px;font-size:15px;line-height:1.5}
+.avatar-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.avatar-card{background:none;border:none;border-radius:0;box-shadow:none;align-items:center;display:flex;text-align:center;color:var(--deep);text-decoration:none}.avatar-img{width:100%;border-radius:18px;border:1px solid #ded4e9}.avatar-card strong{padding-top:9px;font-size:16px}.avatar-card[href]:hover .avatar-img{box-shadow:0 0 0 3px #c7b7e4}.avatar-empty .avatar-img{border:1px dashed #cfbfdc;background:#f5f0f8;color:#ad99bc}.avatar-empty strong{font-size:14px;color:#93869f}
+.work-photo .photo-count{position:absolute;bottom:8px;right:8px;background:#4a3b64bc;color:#fff;padding:2px 8px;border-radius:16px;font-size:13px}.work-description{white-space:normal;text-align:left;color:var(--deep);font-size:15px;line-height:1.7;padding:13px 15px}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}.dialog-title{font-size:19px;line-height:1.4}.dialog-head .lightbox-close{margin:0;white-space:nowrap}.work-lightbox{width:min(92vw,740px);max-width:92vw}.work-lightbox .dialog-main{max-height:63dvh;max-width:100%;border-radius:12px}.dialog-photos[hidden],.dialog-main[hidden]{display:none!important}.dialog-photos{display:flex;gap:8px;overflow-x:auto;padding:10px 0}.dialog-photos button{flex:0 0 76px;height:76px;border:2px solid transparent;padding:0;border-radius:10px;overflow:hidden;background:#eee9f5}.dialog-photos button[aria-pressed="true"]{border-color:#8770ad}.dialog-photos button img{width:100%;height:100%;object-fit:cover}.dialog-description{font-size:16px;line-height:1.8;color:var(--deep);overflow-wrap:anywhere}.dialog-description:empty{display:none}
+@media(max-width:800px){.hero{grid-template-columns:170px minmax(0,1fr);gap:24px;padding:22px 25px}.service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.avatar-grid{gap:10px}}
+@media(max-width:600px){.hero{display:grid;grid-template-columns:105px minmax(0,1fr);gap:15px;padding:17px;align-items:start}.hero-art{border-radius:42px 42px 13px 13px;border-width:3px;box-shadow:4px 5px 0 #d6cbe9}.hero h1{font-size:30px}.hero-intro{font-size:14px;line-height:1.7}.hero-actions{gap:5px}.hero-actions a{font-size:13px;padding:7px 11px}.event-section,.services-section{padding:20px 15px}.event-card{grid-template-columns:1fr;gap:15px;padding:18px}.event-details{padding:15px 0 0;border-left:0;border-top:1px solid white}.event-name{font-size:23px}.event-price{font-size:23px}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.service-card{border-radius:17px}.service-name{font-size:14px}.avatar-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.avatar-card strong{font-size:14px}.art-fallback{font-size:25px}}
+
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="site-nav" aria-label="메뉴"><a class="brand" href="#hero"><span>Veil</span></a><div class="nav-links"><a href="#portfolio">상품 안내</a><a href="#works">포트폴리오</a><a href="#personal">개인작</a><a href="#notice">의뢰 안내</a><a class="nav-contact" href="#form">신청하기</a></div></nav>
+
+<!-- ============ 소개 ============ -->
+<header class="hero" id="hero">
+  <div class="hero-art"><div class="art-fallback">Veil</div><img src="https://artmugfile2.cafe24.com/image/goods_img1/5/59970.jpg" alt="베일 작가의 개인작" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="hero-inner"><h1>베일 <span class="veil-name">Veil</span></h1>
+    <div class="hero-intro">안녕하세요, 3D 버츄얼 작가 베일입니다.<br>개성과 취향을 담은 아바타를 만들어 드립니다.<br>오래 함께할 수 있는 특별한 버츄얼을 위해 정성껏 작업하겠습니다.</div>
+    <div class="hero-actions"><a class="primary-link" href="#form">의뢰 신청</a><a class="secondary-link" href="#works">작업물 보기</a></div>
+  </div>
+</header>
+<section class="section event-section" id="event">
+  <div class="section-head"><div class="section-title">현재 진행 중인 이벤트</div></div>
+  <div class="event-card">
+    <div class="event-info"><span class="event-status">진행 중</span><h2 class="event-name">데뷔 패키지</h2><div class="event-price">30만원</div><a href="#form" class="primary-link">신청하기</a></div>
+    <div class="event-details"><h3>패키지 구성</h3><div class="event-features"><span>52가지 맞춤 페이셜</span><span>뽀잉눈(+속눈썹)</span><span>예쁜 성형</span><span>윤곽선</span><span>전용 헤어 1</span><span>전용 의상 1</span><span>옷장</span><span>VRM 스프링본 물리</span><span>상반신 콜라이더</span><span>앞머리 쉐도우</span><span>와루도 기본 세팅</span></div></div>
+  </div>
+</section>
+
+<!-- ============ 1. 포트폴리오 ============ -->
+<section class="section services-section" id="portfolio">
+  <div class="section-head"><div class="section-title">상품 안내</div></div>
+  <div class="service-grid"></div>
+</section>
+
+<!-- ============ 포트폴리오 ============ -->
+<section class="section" id="works">
+  <div class="section-head"><div class="section-title">포트폴리오</div></div>
+  <div class="work-gallery"></div>
+</section>
+
+<!-- ============ 2. 개인작 ============ -->
+<section class="section" id="personal">
+  <div class="section-head"><div class="section-title">개인작</div></div>
+  <div class="work-gallery"></div>
+</section>
+
+<!-- ============ 3. 추가 옵션 ============ -->
+
+
+<!-- ============ 4. 신청 양식 ============ -->
+<section class="section" id="form">
+  <div class="section-head"><div class="section-title">신청 양식</div></div>
+  <div class="form-note-box">작가에게 견적 확인 후 주문해 주세요.<br>작성 후 복사하여 문의로 보내주시면 됩니다!</div>
+
+  <div class="form-grid">
+    <div class="form-field rf-ox-field">
+      <label>필독사항 확인 여부 <span class="req">*</span></label>
+      <div class="select-btns rf-oxrow" id="rf-read-group">
+        <button type="button" class="select-btn rf-ox" data-val="X (안 읽었어요)">X (안 읽었어요)</button>
+        <button type="button" class="select-btn rf-ox" data-val="O (읽었어요)">O (읽었어요)</button>
+      </div>
+    </div>
+    <div class="form-field rf-item" data-req="1"><label>1. 방송 플랫폼 / 방송 닉네임 <span class="req">*</span></label><input type="text" class="rf-text-input rf-in" placeholder="예: 치지직 / 베일"></div>
+    <div class="form-field rf-item" data-req="1"><label>2. 신청 작업 <span class="req">*</span></label><input type="text" class="rf-text-input rf-in" placeholder="예: WARUDO 패키지, 뚜따"></div>
+    <div class="form-field rf-item" data-req="0"><label>3. 베이스 아바타</label><textarea class="rf-text-input rf-textarea rf-in" rows="4" placeholder="예: 아이리, 시나노, 마요&#10;원하는 베이스 아바타가 없다면, 원하시는 스타일을 자세하게 작성해 주세요.&#10;스타일에 맞는 베이스 아바타를 추천 및 선정해 드립니다."></textarea></div>
+    <div class="form-field rf-item" data-req="0"><label>4. 원하는 스타일</label><textarea class="rf-text-input rf-textarea rf-in" rows="4" placeholder="예: 강아지상, 고양이상&#10;눈동자 색은 회색으로 해주세요.&#10;머리 색은 검정으로 해주세요"></textarea></div>
+    <div class="form-field rf-item" data-req="0"><label>5. 원하는 BOOTH 의상 및 헤어</label><textarea class="rf-text-input rf-textarea rf-in" rows="3" placeholder="BOOTH 링크, 원하는 색상 및 디자인"></textarea></div>
+  </div>
+
+  <div id="form-preview"></div>
+
+  <div class="form-button-row">
+    <div class="btn-wrap">
+      <div class="form-toast" id="rf-status">복사되었습니다</div>
+      <button type="button" class="form-submit" id="rf-submit">복사하기</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. 보유 아바타 ============ -->
+<section class="section" id="avatars">
+  <div class="section-head"><div class="section-title">보유 아바타</div></div>
+  <p class="avatar-intro">아바타 이미지를 누르면 BOOTH 상품 페이지로 이동합니다.</p>
+  <div class="avatar-grid"></div>
+  <div class="notice-footer" style="margin-top:18px">위에 없는 아이도 작업 가능합니다 문의 주세요!</div>
+</section>
+
+<!-- ============ 6. 기타 상품 및 작업 관련 안내 ============ -->
+<section class="section" id="notice">
+  <div class="section-head"><div class="section-title">의뢰 안내 및 주의사항</div></div>
+  <div class="notice-alert"><span style="color:#A76998">※</span> 모든 이미지는 저작권이 있는 이미지입니다. 무단 도용 및 복제를 금합니다.</div>
+  <div class="notice-list">
+    <details class="notice-card">
+      <summary class="notice-card-head">BOOTH 파츠 구매 및 저작권</summary>
+      <div class="notice-card-body">
+        <div class="notice-line">BOOTH 파츠 사용 시 <strong>양측 구매</strong>를 원칙으로 합니다.</div>
+        <div class="notice-line">작업자가 보유하지 않은 파일은 <strong>BOOTH Gift(선물하기)</strong> 기능으로 전달해 주시거나, 해당 파츠의 구매 비용을 부담해 주셔야 합니다. (※ 기프트 비용은 환불 불가)</div>
+        <div class="notice-line"><strong>2차 배포, 수정·가공, 저작권 양도가 허용된 모델만 작업이 가능</strong>합니다.</div>
+        <div class="notice-line">상업적 이용 허가가 필요한 경우 의뢰자께서 직접 사용 허가를 받아주셔야 하며, 저작권 관련 문제 발생 시 작업자는 책임지지 않습니다.</div>
+      </div>
+    </details>
+    <details class="notice-card">
+      <summary class="notice-card-head">포트폴리오 공개</summary>
+      <div class="notice-card-body">
+        <div class="notice-line">완성된 작업물은 작업자의 <strong>포트폴리오로 공개</strong>될 수 있습니다.</div>
+        <div class="notice-line">비공개를 원하시는 경우 신청 시 미리 말씀해 주세요.</div>
+        <div class="notice-line">버츄얼 데뷔 전이신 경우, <strong>데뷔 이후로 공개 일정을 조율</strong>해 드릴 수 있으니 편하게 문의해 주시기 바랍니다.</div>
+      </div>
+    </details>
+    <details class="notice-card">
+      <summary class="notice-card-head">수정 및 피드백</summary>
+      <div class="notice-card-body">
+        <div class="notice-line">작업 진행 중 <strong>수정은 최대 2회까지 무료</strong>로 진행되며, 3회차부터는 추가 비용이 발생합니다. (※ 작업자의 실수로 인한 수정은 횟수에 포함되지 않습니다.)</div>
+        <div class="notice-line">페이셜(표정) 작업 완료 후에는 <strong>수정이 불가능</strong>하므로 이전 단계에서 신중하게 검토해 주시기 바랍니다.</div>
+        <div class="notice-line">잦은 수정 요청이나 피드백 지연이 발생할 경우, 안내해 드린 작업 완성일보다 일정이 늦어질 수 있습니다.</div>
+      </div>
+    </details>
+    <details class="notice-card">
+      <summary class="notice-card-head">작업 진행 순서</summary>
+      <div class="notice-card-body">
+        <div class="notice-line">모든 작업은 <strong>입금순</strong>으로 진행됩니다.</div>
+        <div class="notice-line">이용 순서 : 문의(견적, 일정 확인) → 주문 → 입금 → 작업 → 수령완료</div>
+        <div class="notice-line">작업 기간 : 시작일로부터 5일</div>
+      </div>
+    </details>
+    <details class="notice-card">
+      <summary class="notice-card-head">작가의 환불 정책</summary>
+      <div class="notice-card-body">
+        <div class="notice-line">작업 시작 전 <strong>100% 환불</strong></div>
+        <div class="notice-line">성형 단계 : <strong>50% 환불</strong></div>
+        <div class="notice-line">페이셜 작업 시작 후 : <strong>환불 불가능</strong></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<div class="foot">© Veil</div>
+</div>
+<dialog class="work-lightbox" aria-label="작품 상세"><div class="dialog-head"><h2 class="dialog-title"></h2><button class="lightbox-close" type="button">닫기</button></div><img class="dialog-main" alt="작업 이미지"><div class="dialog-photos"></div><div class="dialog-description"></div></dialog>
+
+<script>
+/* ==================================================================
+   구글 스프레드시트 연동
+   - 아래 SHEET_ID 의 시트(링크가 있는 모든 사용자: 뷰어)를 읽어서 페이지 내용/이미지를 채웁니다.
+   - 시트 탭 이름: 설정 / 상품안내 / 슬라이드 / 신청양식 / 안내
+   - 탭이 비어 있거나 불러오지 못하면 이 파일에 들어있는 기본 내용이 그대로 보입니다.
+   ================================================================== */
+var SHEET_ID='NEW_GOOGLE_SHEET_ID'; // 새 구글시트 주소의 /d/ 와 /edit 사이 ID를 입력
+
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function rich(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\r?\n/g,'<br>');}
+function imgUrl(u){
+  u=String(u||'').trim();
+  var m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^ ]*?id=|thumbnail\?id=)([\w-]+)/);
+  return m?('https://lh3.googleusercontent.com/d/'+m[1]):u;
+}
+function imgTag(u,alt,lazy){return '<img src="'+esc(imgUrl(u))+'" alt="'+esc(alt||'')+'" referrerpolicy="no-referrer"'+(lazy?' loading="lazy"':'')+'>';}
+
+/* ---------- 시트 읽기 (JSONP: 서버 없이도 file:// 에서 동작) ---------- */
+var _cb=0, _pending={};
+/* 구글이 항상 google.visualization.Query.setResponse(...) 를 호출하므로, reqId 로 해당 요청을 찾아 전달 */
+window.google=window.google||{};
+google.visualization=google.visualization||{};
+google.visualization.Query=google.visualization.Query||{};
+google.visualization.Query.setResponse=function(r){ var f=_pending[r&&r.reqId]; if(f)f(r); };
+function loadTab(name){
+  if(SHEET_ID==='NEW_GOOGLE_SHEET_ID')return Promise.resolve([]);
+  return new Promise(function(resolve){
+    var id=String(_cb++), done=false, sc=document.createElement('script');
+    function finish(v){ if(done)return; done=true; delete _pending[id]; sc.remove(); resolve(v); }
+    _pending[id]=function(r){
+      if(!r||r.status!=='ok'||!r.table){finish([]);return;}
+      var rows=r.table.rows.map(function(row){return (row.c||[]).map(function(c){return c&&c.v!=null?String(c.v):'';});});
+      rows=rows.filter(function(r){return r.some(function(x){return x.trim()!=='';});});
+      finish(rows);
+    };
+    sc.onerror=function(){finish([]);};
+    sc.src='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:json;reqId:'+id+'&headers=0&sheet='+encodeURIComponent(name)+'&_='+Date.now();
+    document.head.appendChild(sc);
+    setTimeout(function(){finish([]);},8000);
+  });
+}
+function dropHeader(rows,first){return rows.length&&rows[0][0].trim()===first?rows.slice(1):rows;}
+
+
+/* Existing portfolio photos, plus optional sheet captions and categories. */
+var defaultWorks={"works": ["https://artmugfile3.cafe24.com/image/up_img/detail/5/goods_59970/17873412580.gif", "https://artmugfile3.cafe24.com/image/up_img/detail/5/goods_59970/17873390330_Re.jpg"], "personal": ["https://artmugfile2.cafe24.com/image/goods_img1/5/59970.jpg", "https://artmugfile2.cafe24.com/image/goods_img1/5/59970B.jpg", "https://artmugfile2.cafe24.com/image/goods_img1/5/59970C.jpg"]};
+var knownAvatars={
+  '밀피':{img:'https://booth.pximg.net/1ae5d9f5-29a4-4574-ab86-a316c22db92a/i/6571299/7bda05bb-f9d5-45a8-811a-b95ac555beb8_base_resized.jpg',url:'https://booth.pm/ja/items/6571299'},
+  '시나노':{img:'https://booth.pximg.net/ed52788c-0b3b-4e38-9ded-1e5797daf0ef/i/6106863/07bd77df-a8ee-4244-8c4e-16cf7cb584bb_base_resized.jpg',url:'https://booth.pm/ja/items/6106863'},
+  '마요':{img:'https://booth.pximg.net/96d1d589-6879-4d30-8891-a2c6b8d64186/i/6846646/2db1d21a-3bca-42c5-9bbc-2313a6b919fc_base_resized.jpg',url:'https://booth.pm/ja/items/6846646'},
+  '아이리':{img:'https://booth.pximg.net/f420c992-4225-4ce0-b751-3a4acdceaab6/i/6082686/81021dbd-ca83-4c3b-8868-230e780b63a3_base_resized.jpg',url:'https://booth.pm/ja/items/6082686'}
+};
+knownAvatars['마오']=knownAvatars['마요'];
+var avatarNames=['밀피','시나노','마요','아이리'];
+function safeHttp(value){
+  try{var url=new URL(String(value||'').trim());return /^https?:$/.test(url.protocol)?url.href:'';}catch(e){return '';}
+}
+function avatarCard(row){
+  var name=String(row[0]||'').trim(), known=Object.prototype.hasOwnProperty.call(knownAvatars,name)?knownAvatars[name]:{};
+  var image=safeHttp(imgUrl(row[1]||known.img||'')), url=safeHttp(row[2]||known.url||'');
+  var inner='<div class="avatar-img">'+esc(name)+(image?'<img src="'+esc(image)+'" alt="'+esc(name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'</div><strong>'+esc(name)+'</strong>';
+  return url?'<a class="avatar-card" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(name)+' BOOTH 상품 보기">'+inner+'</a>':'<div class="avatar-card">'+inner+'</div>';
+}
+function applyAvatars(rows){
+  if(rows.length&&['이름','아바타','아바타 이름','아바타명'].indexOf((rows[0][0]||'').trim())>=0)rows=rows.slice(1);
+  rows=rows.filter(function(r){return (r[0]||'').trim();}).slice(0,5);
+  if(!rows.length)return false;
+  var cards=rows.map(avatarCard);while(cards.length<5)cards.push('<div class="avatar-card avatar-empty"><div class="avatar-img">+</div><strong>추가 예정</strong></div>');
+  document.querySelector('#avatars .avatar-grid').innerHTML=cards.join('');
+  return true;
+}
+function renderAvatarDefaults(){applyAvatars(avatarNames.map(function(n){return [n];}));}
+function photoLinks(v){return String(v||'').split(/\r?\n|\s*\|\s*/).map(function(u){return safeHttp(imgUrl(u.trim()));}).filter(Boolean);}
+function workPhotos(o){return Array.from(new Set(photoLinks(o.u).concat(o.photos||[]).map(function(u){return safeHttp(imgUrl(u));}).filter(Boolean)));}
+function workCard(o,alt){
+  var photos=workPhotos(o),u=photos[0];if(!u)return '';
+  return '<article class="work-card"><button type="button" class="work-photo" aria-label="'+esc(alt)+' 이미지 크게 보기" data-photos="'+esc(JSON.stringify(photos))+'" data-desc="'+esc(o.side||'')+'">'+imgTag(u,alt,true)+(photos.length>1?'<span class="photo-count">'+photos.length+'장</span>':'')+'</button>'+(o.side?'<div class="work-description">'+rich(o.side)+'</div>':'')+'</article>';
+}
+function openGallery(photos,title,desc){
+  var dlg=document.querySelector('.work-lightbox'), main=dlg.querySelector('.dialog-main'), thumbs=dlg.querySelector('.dialog-photos');
+  dlg.querySelector('.dialog-title').textContent=title||'작품 상세';
+  dlg.querySelector('.dialog-description').innerHTML=rich(desc||'');
+  thumbs.innerHTML='';main.hidden=!photos.length;main.removeAttribute('src');
+  if(photos.length){main.src=photos[0];photos.forEach(function(u,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','사진 '+(i+1));b.setAttribute('aria-pressed',String(i===0));b.innerHTML=imgTag(u,'사진 '+(i+1),true);b.addEventListener('click',function(){main.src=u;thumbs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});});thumbs.appendChild(b);});}
+  thumbs.hidden=photos.length<=1;
+  if(typeof dlg.showModal==='function')dlg.showModal();else if(photos.length)window.open(photos[0],'_blank','noopener');
+}
+function renderWorks(id,items){
+  var gallery=document.querySelector('#'+id+' .work-gallery');
+  var alt=document.querySelector('#'+id+' .section-title').textContent;
+  if(!gallery)return;
+  var categories=Array.from(new Set(items.map(function(o){return o.category;}).filter(Boolean))), selected='';
+  gallery.innerHTML='<div class="work-filters" '+(categories.length?'':'hidden')+'></div><div class="work-controls"><button type="button" class="work-prev" aria-label="이전 작품">‹</button><button type="button" class="work-next" aria-label="다음 작품">›</button></div><div class="work-track" tabindex="0" aria-label="'+esc(alt)+' 가로 스크롤"></div>';
+  var track=gallery.querySelector('.work-track'), filters=gallery.querySelector('.work-filters'), controls=gallery.querySelector('.work-controls'),prev=gallery.querySelector('.work-prev'),next=gallery.querySelector('.work-next');
+  function update(){var max=Math.max(0,track.scrollWidth-track.clientWidth); controls.hidden=max<3;prev.disabled=track.scrollLeft<3;next.disabled=track.scrollLeft>=max-3;}
+  function show(){var shown=selected?items.filter(function(o){return o.category===selected;}):items;track.innerHTML=shown.map(function(o){return workCard(o,alt);}).join('');track.scrollLeft=0;filters.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.category===selected));});requestAnimationFrame(update);}
+  if(categories.length){[''].concat(categories).forEach(function(c){var b=document.createElement('button');b.type='button';b.dataset.category=c;b.textContent=c||'전체';b.addEventListener('click',function(){selected=c;show();});filters.appendChild(b);});}
+  function move(dir){var card=track.querySelector('.work-card');if(card)track.scrollBy({left:dir*(card.getBoundingClientRect().width+parseFloat(getComputedStyle(track).gap||'0')),behavior:'smooth'});}
+  prev.addEventListener('click',function(){move(-1);});next.addEventListener('click',function(){move(1);});track.addEventListener('scroll',update,{passive:true});
+  track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1);}});
+  track.addEventListener('click',function(e){var btn=e.target.closest('.work-photo');if(!btn)return;openGallery(JSON.parse(btn.dataset.photos||'[]'),alt,btn.dataset.desc||'');});
+  if(window.ResizeObserver)new ResizeObserver(update).observe(track);else window.addEventListener('resize',update);
+  show();
+}
+
+/* ---------- 탭 / 슬라이드 ---------- */
+function initTabs(){
+  document.querySelectorAll('.portfolio-tabs').forEach(function(tabs){
+    if(tabs._b)return; tabs._b=1;
+    tabs.addEventListener('click',function(e){
+      var btn=e.target.closest('.tab-btn'); if(!btn)return;
+      var wrap=tabs.nextElementSibling;
+      tabs.querySelectorAll('.tab-btn').forEach(function(b){b.classList.toggle('active',b===btn);});
+      wrap.querySelectorAll('.portfolio-panel').forEach(function(p){p.classList.toggle('active',p.dataset.tab===btn.dataset.tab);});
+      window.dispatchEvent(new Event('resize'));
+    });
+  });
+}
+function slideHTML(it,alt,i){
+  var o=(typeof it==='string')?{u:it}:it;
+  var cap=(o.t||o.c)?'<div class="slide-cap">'+(o.t?'<b>'+rich(o.t)+'</b>':'')+(o.c?'<span>'+rich(o.c)+'</span>':'')+'</div>':'';
+  if(o.side){
+    return '<div class="slide has-side-content">'+imgTag(o.u,alt,i>0)+'<div class="slide-side-content"><div>'+rich(o.side)+'</div></div></div>';
+  }
+  return '<div class="slide">'+imgTag(o.u,alt,i>0)+cap+'</div>';
+}
+function sliderHTML(imgs,alt){
+  return '<div class="slider"><div class="slides">'+imgs.map(function(it,i){return slideHTML(it,alt,i);}).join('')+
+    '</div><button type="button" class="sl-btn prev" aria-label="이전">&#8249;</button><button type="button" class="sl-btn next" aria-label="다음">&#8250;</button><div class="sl-dots"></div></div>';
+}
+function initSlider(sl){
+  var track=sl.querySelector('.slides'),slides=sl.querySelectorAll('.slide'),
+      prev=sl.querySelector('.prev'),next=sl.querySelector('.next'),dots=sl.querySelector('.sl-dots'),cur=0;
+  if(slides.length<2){sl.classList.add('single');return;}
+  slides.forEach(function(_,i){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label',(i+1)+'번째 사진');d.addEventListener('click',function(){go(i);});dots.appendChild(d);});
+  function go(i){i=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:slides[i].offsetLeft-track.offsetLeft,behavior:'smooth'});}
+  function update(){if(!track.clientWidth)return;cur=Math.round(track.scrollLeft/track.clientWidth);
+    dots.querySelectorAll('button').forEach(function(d,i){d.classList.toggle('on',i===cur);});
+    prev.disabled=cur<=0;next.disabled=cur>=slides.length-1;}
+  prev.addEventListener('click',function(){go(cur-1);});
+  next.addEventListener('click',function(){go(cur+1);});
+  track.addEventListener('scroll',function(){window.requestAnimationFrame(update);});
+  window.addEventListener('resize',update);
+  prev.disabled=true;
+  update();
+}
+
+/* ---------- 신청 양식 ---------- */
+var readVal='';
+function formText(){
+  var out='필독사항 확인 여부 : '+(readVal||'')+'\n\n';
+  document.querySelectorAll('#form .rf-item').forEach(function(f){
+    out+=f.querySelector('label').textContent.replace(/\s*\*\s*$/,'').trim()+'\n'+f.querySelector('.rf-in').value.trim()+'\n\n';
+  });
+  return out.trim();
+}
+function formOk(){
+  if(readVal.indexOf('O')!==0)return false;
+  var ok=true;
+  document.querySelectorAll('#form .rf-item[data-req="1"] .rf-in').forEach(function(i){if(!i.value.trim())ok=false;});
+  return ok;
+}
+function formRefresh(){
+  document.getElementById('form-preview').textContent=formText();
+  document.getElementById('rf-submit').classList.toggle('enabled',formOk());
+}
+(function(){
+  var grid=document.querySelector('#form .form-grid'), submit=document.getElementById('rf-submit'), toast=document.getElementById('rf-status');
+  grid.addEventListener('input',formRefresh);
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('.rf-ox'); if(!b)return;
+    readVal=b.dataset.val;
+    grid.querySelectorAll('.rf-ox').forEach(function(x){x.classList.toggle('active',x===b);});
+    formRefresh();
+  });
+  function showToast(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show');},1600);}
+  submit.addEventListener('click',function(){
+    if(!formOk()){showToast('필독사항 확인 및 필수 항목(*)을 작성해 주세요');return;}
+    var text=formText();
+    function fb(){var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);showToast('복사되었습니다');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){showToast('복사되었습니다');},fb);}else fb();
+  });
+})();
+
+/* ---------- 시트 내용 반영 ---------- */
+function applySettings(rows){
+  var m={}; dropHeader(rows,'키').forEach(function(r){if(r[0])m[r[0].trim()]=r[1]||'';});
+  function html(sel,key,fn){ if(m[key]!==undefined&&m[key]!==''){var el=document.querySelector(sel); if(el)el.innerHTML=fn?fn(m[key]):rich(m[key]);} }
+  html('.hero-intro','짧은소개');
+  html('.hero-tags','태그',function(v){return v.split(/[,，]/).map(function(t){return t.trim();}).filter(Boolean).map(function(t){return '<span class="hero-tag">'+esc(t)+'</span>';}).join('');});
+  if(m['프로필사진']){var art=document.querySelector('.hero-art'),profile=art.querySelector('img');if(!profile){profile=document.createElement('img');profile.alt='베일 작가 프로필';profile.referrerPolicy='no-referrer';art.appendChild(profile);}profile.dataset.custom='1';profile.src=imgUrl(m['프로필사진']);}
+  html('#works .section-title','제목_포트폴리오'); html('#personal .section-title','제목_개인작');
+  html('#form .section-title','제목_신청양식'); html('#avatars .section-title','제목_보유아바타'); html('#notice .section-title','제목_의뢰안내');
+  html('#form > .form-note-box','신청양식안내');
+  if(m['아바타이름']){avatarNames=m['아바타이름'].split(/[,，]/).map(function(t){return t.trim();}).filter(Boolean);renderAvatarDefaults();}
+  html('#avatars .notice-footer','아바타문구');
+  html('.notice-alert','안내상단문구',function(v){return '<span style="color:#A76998">※</span> '+rich(v);});
+  document.title='베일 Veil | 3D 버츄얼';
+}
+var defaultServices=[{"name": "블렌더 성형", "photos": ["https://artmugfile3.cafe24.com/image/up_img/detail/5/goods_59970/17873396850_Re.jpg", "https://artmugfile3.cafe24.com/image/up_img/detail/5/goods_59970/17873396910_Re.jpg", "https://artmugfile3.cafe24.com/image/up_img/detail/5/goods_59970/17876805550_Re.jpg", "https://artmugfile3.cafe24.com/image/up_img/detail/5/goods_59970/17876805650_Re.jpg", "https://artmugfile3.cafe24.com/image/up_img/detail/5/goods_59970/17860257530_Re.jpg", "https://artmugfile3.cafe24.com/image/up_img/detail/5/goods_59970/17849906680_Re.jpg", "https://artmugfile3.cafe24.com/image/up_img/detail/5/goods_59970/17864123910_Re.jpg", "https://artmugfile3.cafe24.com/image/up_img/detail/5/goods_59970/17860857000_Re.jpg", "https://artmugfile3.cafe24.com/image/up_img/detail/5/goods_59970/17849912950_Re.jpg", "https://artmugfile3.cafe24.com/image/up_img/detail/5/goods_59970/17849690071_Re.jpg", "https://artmugfile3.cafe24.com/image/up_img/detail/5/goods_59970/17852450670_Re.jpg"], "description": ""}, {"name": "뽀잉눈", "photos": ["https://artmugfile3.cafe24.com/image/up_img/detail/5/goods_59970/17873392180.gif"], "description": ""}, {"name": "표정+동물귀 연동", "photos": ["https://artmugfile3.cafe24.com/image/up_img/detail/5/goods_59970/17877754100.gif"], "description": "(눈 깜빡일 때, 크게 뜰 때 동물귀도 같이 움직여요)"}, {"name": "페이셜", "photos": ["https://artmugfile3.cafe24.com/image/up_img/detail/5/goods_59970/17852349580.gif"], "description": ""}, {"name": "와루도 API", "photos": ["https://artmugfile3.cafe24.com/image/up_img/detail/5/goods_59970/17877745990.gif", "https://artmugfile3.cafe24.com/image/up_img/detail/5/goods_59970/17895910990.gif"], "description": "와루도(WARUDO)란?  \n    버츄얼 캐릭터로 방송할 때 사용하는 버츄얼 송출 프로그램입니다. \n    표정과 입모양을 실시간으로 표현하며 다양한 배경과 소품을 활용하고 \n    API 연동을 통해 방송에 다양한 기능을 추가할 수 있으며 \n    이러한 다양한 활용성 덕분에 많은 버츄얼분들이 사용하시는 프로그램입니다! ★ 얼굴 커지기 ★  (볼을 빵빵하게 하면 얼굴이 커져요) ★ 손가락 낙서 ★"}];
+function renderServices(items){
+  var grid=document.querySelector('.service-grid');
+  grid.innerHTML=items.map(function(o,i){var u=o.photos[0];return '<button class="service-card" type="button" data-index="'+i+'"><div class="service-image">'+(u?imgTag(u,o.name,true):esc(o.name))+'</div><span class="service-name">'+esc(o.name)+'</span></button>';}).join('');
+  grid.onclick=function(e){var b=e.target.closest('.service-card');if(!b)return;var o=items[Number(b.dataset.index)];openGallery(o.photos,o.name,o.description);};
+}
+function applyProducts(rows){
+  rows=dropHeader(rows,'카테고리');if(!rows.length)return;
+  var items=[],by=Object.create(null);
+  rows.forEach(function(r){
+    var name=(r[0]||'').trim(), type=(r[1]||'').trim(), val=(r[2]||'').trim(), extra=(r[3]||'').trim();
+    if(!name)return;
+    if(/데뷔\s*패키지/.test(name)){
+      if(type==='패키지'){var title=val.replace(/데뷔\s*패키지\s*/, '').trim();if(title)document.querySelector('.event-price').textContent=title;
+        if(extra)document.querySelector('.event-features').innerHTML=extra.split(/[,，\n]/).filter(Boolean).map(function(x){return '<span>'+esc(x.trim())+'</span>';}).join('');}
+      return;
+    }
+    if(!by[name]){by[name]={name:name,photos:[],description:''};items.push(by[name]);}
+    var it=by[name];
+    if(type==='이미지'){it.photos=it.photos.concat(photoLinks(val));if(extra)it.description+=(it.description?'\n':'')+extra;}
+    else if(val)it.description+=(it.description?'\n':'')+val+(extra?'\n'+extra:'');
+  });
+  if(items.length)renderServices(items);
+}
+function applySlides(rows){
+  rows=dropHeader(rows,'섹션'); if(!rows.length)return;
+  var map={'포트폴리오':'works','개인작':'personal'}, by={};
+  rows.forEach(function(r){var id=map[(r[0]||'').trim()], u=(r[1]||'').trim(), content=(r[2]||'').trim(); if(id&&u){(by[id]=by[id]||[]).push({u:u,side:content,category:(r[3]||'').trim(),photos:photoLinks(r[4])});}});
+  if(by.personal && by.personal.length){
+    var art=document.querySelector('.hero-art');
+    if(art){var cover=art.querySelector(':scope > img'); if(!cover){cover=document.createElement('img');cover.alt='베일 작가의 개인작';cover.referrerPolicy='no-referrer';cover.onerror=function(){this.remove();};art.appendChild(cover);}if(!cover.dataset.custom){var photos=workPhotos(by.personal[0]);if(photos.length)cover.src=photos[0];}}
+  }
+  Object.keys(by).forEach(function(id){renderWorks(id,by[id]);});
+}
+function applyForm(rows){
+  rows=dropHeader(rows,'항목'); if(!rows.length)return;
+  var grid=document.querySelector('#form .form-grid'), ox=grid.querySelector('.rf-ox-field');
+  grid.querySelectorAll('.rf-item').forEach(function(n){n.remove();});
+  rows.forEach(function(r){
+    var lab=(r[0]||'').trim(); if(!lab)return;
+    var req=/^\s*(o|y|예|필수|1|true)/i.test(r[1]||''), multi=/여러|긴|multi|area/i.test(r[2]||''), ph=r[3]||'';
+    var d=document.createElement('div'); d.className='form-field rf-item'; d.dataset.req=req?'1':'0';
+    d.innerHTML='<label>'+esc(lab)+(req?' <span class="req">*</span>':'')+'</label>'+
+      (multi?'<textarea class="rf-text-input rf-textarea rf-in" rows="'+Math.max(3,(ph.split(/\r?\n/).length))+'" placeholder="'+esc(ph)+'"></textarea>'
+            :'<input type="text" class="rf-text-input rf-in" placeholder="'+esc(ph)+'">');
+    grid.appendChild(d);
+  });
+  formRefresh();
+}
+function applyNotice(rows){
+  rows=dropHeader(rows,'제목'); if(!rows.length)return;
+  document.querySelector('#notice .notice-list').innerHTML=rows.filter(function(r){return (r[0]||'').trim();}).map(function(r){
+    var lines=(r[1]||'').split(/\r?\n/).filter(function(l){return l.trim();}).map(function(l){return '<div class="notice-line">'+rich(l)+'</div>';}).join('');
+    return '<details class="notice-card"><summary class="notice-card-head">'+esc(r[0])+'</summary><div class="notice-card-body">'+lines+'</div></details>';
+  }).join('');
+}
+
+initTabs();
+Object.keys(defaultWorks).forEach(function(id){renderWorks(id,defaultWorks[id].map(function(u){return {u:u};}));});
+renderAvatarDefaults();
+renderServices(defaultServices);
+var dialog=document.querySelector('.work-lightbox');
+dialog.querySelector('.lightbox-close').addEventListener('click',function(){dialog.close();});
+dialog.addEventListener('click',function(e){if(e.target===dialog)dialog.close();});
+document.querySelectorAll('.slider').forEach(initSlider);
+formRefresh();
+Promise.all(['설정','상품안내','슬라이드','신청양식','안내','보유아바타'].map(loadTab)).then(function(r){
+  try{ if(r[0].length)applySettings(r[0]); }catch(e){console.warn('설정',e);}
+  try{ if(r[1].length)applyProducts(r[1]); }catch(e){console.warn('상품안내',e);}
+  try{ if(r[2].length)applySlides(r[2]); }catch(e){console.warn('슬라이드',e);}
+  try{ if(r[3].length)applyForm(r[3]); }catch(e){console.warn('신청양식',e);}
+  try{ if(r[4].length)applyNotice(r[4]); }catch(e){console.warn('안내',e);}
+  try{ if(r[5].length&&['이름','아바타','아바타 이름','아바타명'].includes((r[5][0][0]||'').trim()))applyAvatars(r[5]); }catch(e){console.warn('보유아바타',e);}
+  initTabs();
+});
+</script>
+<script>
+/* 아트머그 등 다른 페이지에 iframe으로 끼워 넣을 때 부모 창에 높이를 알려주는 코드 (단독으로 열어도 문제 없음) */
+(function(){
+  function getContentHeight(){
+    var maxBottom=0;
+    Array.prototype.forEach.call(document.body.children,function(c){var r=c.getBoundingClientRect(); if(r.bottom>maxBottom)maxBottom=r.bottom;});
+    return Math.ceil(maxBottom+window.pageYOffset);
+  }
+  function sendAll(){ try{ window.parent.postMessage({type:'iframeResize',height:getContentHeight()},'*'); }catch(e){} }
+  window.addEventListener('load',sendAll);
+  window.addEventListener('resize',sendAll);
+  document.addEventListener('DOMContentLoaded',sendAll);
+  if(window.ResizeObserver){ new ResizeObserver(sendAll).observe(document.body); }
+  setInterval(sendAll,700);
+  document.addEventListener('click',function(){setTimeout(sendAll,350);});
+})();
+</script>
+</body>
+
+</html>
